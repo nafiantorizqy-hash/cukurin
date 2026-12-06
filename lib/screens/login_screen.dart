@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../theme/app_theme.dart';
 import '../widgets/animated_entry.dart';
 import '../widgets/app_widgets.dart';
@@ -32,8 +32,8 @@ class _LoginScreenState extends State<LoginScreen> {
     Navigator.of(context).pushReplacement(
       PageRouteBuilder(
         transitionDuration: const Duration(milliseconds: 300),
-        pageBuilder: (_, __, ___) => const HomeScreen(),
-        transitionsBuilder: (_, anim, __, child) {
+        pageBuilder: (_, _, _) => const HomeScreen(),
+        transitionsBuilder: (_, anim, _, child) {
           final slide = Tween<Offset>(
             begin: const Offset(1, 0),
             end: Offset.zero,
@@ -198,8 +198,8 @@ class _LoginScreenState extends State<LoginScreen> {
                     Navigator.of(context).push(
                       PageRouteBuilder(
                         transitionDuration: const Duration(milliseconds: 300),
-                        pageBuilder: (_, __, ___) => const SignUpScreen(),
-                        transitionsBuilder: (_, anim, __, child) {
+                        pageBuilder: (_, _, _) => const SignUpScreen(),
+                        transitionsBuilder: (_, anim, _, child) {
                           final slide = Tween<Offset>(
                             begin: const Offset(1, 0),
                             end: Offset.zero,

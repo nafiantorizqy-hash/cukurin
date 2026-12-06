@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A widget that animates its child with a fade + upward slide on entry.
 /// Use [delay] to stagger multiple widgets.

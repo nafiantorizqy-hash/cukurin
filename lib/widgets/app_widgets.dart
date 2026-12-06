@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../theme/app_theme.dart';
 
@@ -39,15 +39,15 @@ class AppTextField extends StatelessWidget {
         style: AppTextStyles.body(color: AppColors.ink),
         decoration: InputDecoration(
           hintText: hint,
-          hintStyle: AppTextStyles.body(color: AppColors.ink.withOpacity(0.3)),
+          hintStyle: AppTextStyles.body(color: AppColors.ink.withValues(alpha: 0.3)),
           prefixIcon: prefixIcon != null
-              ? Icon(prefixIcon, color: AppColors.ink.withOpacity(0.5), size: 20)
+              ? Icon(prefixIcon, color: AppColors.ink.withValues(alpha: 0.5), size: 20)
               : null,
           suffixIcon: suffixIcon != null
               ? GestureDetector(
                   onTap: onSuffixTap,
                   child: Icon(suffixIcon,
-                      color: AppColors.ink.withOpacity(0.5), size: 20),
+                      color: AppColors.ink.withValues(alpha: 0.5), size: 20),
                 )
               : null,
           contentPadding:

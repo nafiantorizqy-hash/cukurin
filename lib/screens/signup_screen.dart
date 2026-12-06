@@ -1,11 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../theme/app_theme.dart';
 import '../widgets/animated_entry.dart';
 import '../widgets/app_widgets.dart';
+import 'login_screen.dart';
 import 'home_screen.dart';
 
-/// Screen 1.5 — Sign Up / "Sign Up For Free".
-/// Name, email, password inputs; two checkboxes; "Create Account" CTA.
+/// Screen 1.5 — Sign Up (Create Account).
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});
 
@@ -18,8 +18,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
   final _emailCtrl = TextEditingController();
   final _passwordCtrl = TextEditingController();
   bool _obscurePassword = true;
-  bool _keepSignedIn = false;
-  bool _emailOffers = false;
 
   @override
   void dispose() {
@@ -29,12 +27,12 @@ class _SignUpScreenState extends State<SignUpScreen> {
     super.dispose();
   }
 
-  void _createAccount() {
+  void _signUp() {
     Navigator.of(context).pushReplacement(
       PageRouteBuilder(
         transitionDuration: const Duration(milliseconds: 300),
-        pageBuilder: (_, __, ___) => const HomeScreen(),
-        transitionsBuilder: (_, anim, __, child) {
+        pageBuilder: (_, _, _) => const HomeScreen(),
+        transitionsBuilder: (_, anim, _, child) {
           final slide = Tween<Offset>(
             begin: const Offset(1, 0),
             end: Offset.zero,
@@ -49,17 +47,15 @@ class _SignUpScreenState extends State<SignUpScreen> {
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
     final scaleX = size.width / 375;
-
     return Scaffold(
       backgroundColor: AppColors.white,
       body: SafeArea(
         child: SingleChildScrollView(
-          padding:
-              EdgeInsets.symmetric(horizontal: 25 * scaleX, vertical: 24),
+          padding: EdgeInsets.symmetric(horizontal: 25 * scaleX, vertical: 24),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              // ── Logo ──────────────────────────────────────────────────────
+              // Logo
               FadeSlideEntry(
                 delay: const Duration(milliseconds: 0),
                 child: Image.asset(
@@ -68,10 +64,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   fit: BoxFit.contain,
                 ),
               ),
-
-              const SizedBox(height: 24),
-
-              // ── Title ─────────────────────────────────────────────────────
+              const SizedBox(height: 28),
+              // Title
               FadeSlideEntry(
                 delay: const Duration(milliseconds: 60),
                 child: Text(
@@ -80,25 +74,20 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   style: AppTextStyles.heading(color: AppColors.ink),
                 ),
               ),
-
               const SizedBox(height: 28),
-
-              // ── Name field ────────────────────────────────────────────────
+              // Name field
               FadeSlideEntry(
-                delay: const Duration(milliseconds: 110),
+                delay: const Duration(milliseconds: 120),
                 child: AppTextField(
-                  hint: 'Full Name',
+                  hint: 'Name',
                   controller: _nameCtrl,
                   prefixIcon: Icons.person_outline_rounded,
-                  keyboardType: TextInputType.name,
                 ),
               ),
-
               const SizedBox(height: 14),
-
-              // ── Email field ───────────────────────────────────────────────
+              // Email field
               FadeSlideEntry(
-                delay: const Duration(milliseconds: 160),
+                delay: const Duration(milliseconds: 180),
                 child: AppTextField(
                   hint: 'Email',
                   controller: _emailCtrl,
@@ -106,12 +95,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   prefixIcon: Icons.mail_outline_rounded,
                 ),
               ),
-
               const SizedBox(height: 14),
-
-              // ── Password field ────────────────────────────────────────────
+              // Password field
               FadeSlideEntry(
-                delay: const Duration(milliseconds: 210),
+                delay: const Duration(milliseconds: 240),
                 child: AppTextField(
                   hint: 'Password',
                   controller: _passwordCtrl,
@@ -120,75 +107,71 @@ class _SignUpScreenState extends State<SignUpScreen> {
                   suffixIcon: _obscurePassword
                       ? Icons.visibility_off_outlined
                       : Icons.visibility_outlined,
-                  onSuffixTap: () =>
-                      setState(() => _obscurePassword = !_obscurePassword),
+                  onSuffixTap: () => setState(() => _obscurePassword = !_obscurePassword),
                 ),
               ),
-
-              const SizedBox(height: 24),
-
-              // ── Checkboxes ────────────────────────────────────────────────
-              FadeSlideEntry(
-                delay: const Duration(milliseconds: 270),
-                child: AppCheckbox(
-                  value: _keepSignedIn,
-                  onChanged: (v) => setState(() => _keepSignedIn = v ?? false),
-                  label: 'Keep Me Signed In',
-                ),
+              const SizedBox(height: 28),
+              // Checkboxes (simplified)
+              Row(
+                children: [
+                  Checkbox(value: true, onChanged: (_) {}),
+                  const Text('Keep Me Signed In'),
+                ],
               ),
-
-              const SizedBox(height: 14),
-
-              FadeSlideEntry(
-                delay: const Duration(milliseconds: 310),
-                child: AppCheckbox(
-                  value: _emailOffers,
-                  onChanged: (v) => setState(() => _emailOffers = v ?? false),
-                  label: 'Email Me About Special Pricing',
-                ),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  Checkbox(value: false, onChanged: (_) {}),
+                  const Text('Email Me About Special Pricing'),
+                ],
               ),
-
-              const SizedBox(height: 32),
-
-              // ── Create Account button ─────────────────────────────────────
+              const SizedBox(height: 28),
+              // Sign Up button
               SpringPopEntry(
-                delay: const Duration(milliseconds: 380),
+                delay: const Duration(milliseconds: 400),
                 child: SizedBox(
                   width: 175 * scaleX,
                   child: AppPrimaryButton(
                     label: 'Create Account',
-                    onTap: _createAccount,
+                    onTap: _signUp,
                   ),
                 ),
               ),
-
               const SizedBox(height: 24),
-
-              // ── Already have account link ──────────────────────────────────
+              // Link back to Login
               FadeSlideEntry(
-                delay: const Duration(milliseconds: 430),
+                delay: const Duration(milliseconds: 450),
                 child: GestureDetector(
-                  onTap: () => Navigator.of(context).pop(),
+                  onTap: () {
+                    Navigator.of(context).push(
+                      PageRouteBuilder(
+                        transitionDuration: const Duration(milliseconds: 300),
+                        pageBuilder: (_, _, _) => const LoginScreen(),
+                        transitionsBuilder: (_, anim, _, child) {
+                          final slide = Tween<Offset>(
+                            begin: const Offset(-1, 0),
+                            end: Offset.zero,
+                          ).chain(CurveTween(curve: Curves.easeOut)).animate(anim);
+                          return SlideTransition(position: slide, child: child);
+                        },
+                      ),
+                    );
+                  },
                   child: RichText(
                     text: TextSpan(
-                      text: 'Already have an account? ',
+                      text: "Already have an account? ",
                       style: AppTextStyles.caption(color: AppColors.ink),
                       children: [
                         TextSpan(
                           text: 'Login',
-                          style: AppTextStyles.captionBold(
-                                  color: AppColors.amberDark)
-                              .copyWith(
-                                  decoration: TextDecoration.underline,
-                                  decorationColor: AppColors.amberDark),
+                          style: AppTextStyles.captionBold(color: AppColors.amberDark)
+                              .copyWith(decoration: TextDecoration.underline),
                         ),
                       ],
                     ),
                   ),
                 ),
               ),
-
-              const SizedBox(height: 20),
             ],
           ),
         ),
